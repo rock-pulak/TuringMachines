@@ -10,7 +10,7 @@ class TuringMachineLogger:
     def _log_state(self):
         state_dict = {
             'StepNumber'    : self.machine.step,
-            'Tape'          : self.machine.tape[:],
+            'Tape'          : list(self.machine.tape),
             'Origin'        : self.machine.origin,
             'Head'          : self.machine.head,
             'Direction'     : self.machine.direction,
@@ -38,19 +38,28 @@ class TuringMachineLogger:
             self.step(log_states if isinstance(log_states, bool) else self.machine.steps+1 in log_states)
             step_count += 1
 
-    # Printing
+    # Display
+    # TODO: Rewrite using flags for things like centered_on_origin, centered_on_head, etc
     def string_origin_centered(self, include_head:bool=False):
         build_string = ''
-        for state in self.log:
-            # TODO: Clean this absolute embarrassment up
-            tape = ''.join([str(i) for i in state['Tape']])
-            head_repr = '' if not include_head else ('<' + state['State']) if state['Direction'] == -1 else (state['State'] + '>')
-            dir_offset = (1 - state['Direction']) // -2
-            tape_text =  '$' + tape[:state['Head'] + dir_offset] + head_repr + tape[state['Head'] + dir_offset:] + '$'
-            head_width = len(head_repr)
-            tape_offset = self.max_origin_offset - state['Origin'] #+ (head_width if state['Head']+dir_offset > state['Origin'] else 0)
-            build_string += ' '*tape_offset + tape_text + '\n'
-        return build_string
+        for log_entry in self.log:
+
+            tape_offset = self.max_origin_offset - log_entry['Origin']
+
+            # get representation of the seen symbol
+            tape = log_entry['Tape']
+            # TODO: Fix type hinting here, the interpeter dislikes this despite the execution being fine
+            head = log_entry['Head']
+            symbol = '' if not 0<=head<len(tape) else tape[head]
+            state = log_entry['State']
+            direction = log_entry['Direction']
+            head_repr = [f'{symbol}<{state}', '', f'{state}>{symbol}'][direction+1] if include_head else str(symbol)
+
+            pre_tape = '$' + ('' if head == -1 else ''.join(str(x) for x in tape[:head]))
+            post_tape = ''.join(str(x) for x in tape[head+1:])  + '$'
+
+            build_string += ' '*tape_offset + pre_tape + head_repr + post_tape + '\n'
+        return build_string[:-1]
 
 if __name__ == "__main__":
     import time
@@ -60,12 +69,13 @@ if __name__ == "__main__":
     machine = TuringMachineLogger(machine_list[0].split(' ')[-1])
 
     # Print the standard format definition and transition table
-    print(machine.machine.StandardForm)
-    print(machine.machine.TransitionTable)
+    print(machine.machine.standard_form)
+    print(machine.machine.transition_table)
 
     # Simulate the machine for 10k steps
     start = time.time()
-    machine.simulate(max_steps=1000)
+    machine.simulate(max_steps=10000)
+    end = time.time()
     runtime = time.time() - start
     print(machine.string_origin_centered(include_head =True))
     print(runtime)

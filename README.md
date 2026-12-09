@@ -1,6 +1,6 @@
 TuringMachines
 ---
-Indev framework for Turing Machine simulation in python
+indev framework for Turing Machine simulation in python
 
 Current list of mostly short-term, and a few long-term, goals:
 
@@ -9,23 +9,22 @@ Current list of mostly short-term, and a few long-term, goals:
   - [X] Past State Logging
     - [X] TM object stores key info
     - [X] TM Logger object
-    - [X] Simulate to step #
-    - [X] Simulate # of steps
-    - [X] Log only specific step #s
-      - [X] Refactor log to store step #
+    - [X] Simulate to step number
+    - [X] Simulate number of steps
+    - [X] Log only specific step numbers
+      - [X] Refactor log to store step number
 - [ ] **Visualization tools**
   - [X] Basic textual tape representation
-  - [ ] Directed Head notation
+  - [X] Directed Head notation
     - [X] Basic representation framework
     - [X] Integrate into TM logger
-    - [ ] Additional settings for display
   - [ ] Colored Cell diagrams
     - [ ] Basic framework
     - [ ] Customized rendering options
 - [ ] **Basic Proof Tools**
   - [ ] Established proofs
-    - [ ] Cycler
-    - [ ] Translated Cycler
+    - [ ] cycler
+    - [ ] Translated cycler
     - [ ] Bouncer
 - [ ] **Documentation**
   - [ ] Code documentation

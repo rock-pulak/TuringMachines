@@ -24,7 +24,7 @@ class TuringMachine:
                                                                   z) for x, y, z in t_matches]
 
         # Execution tracking
-        self.steps = 0
+        self.step_count = 0
         self.halt = False
 
     def step(self):
@@ -57,13 +57,13 @@ class TuringMachine:
             return False
 
         # Track steps taken
-        self.steps+=1
+        self.step_count+=1
 
         # Halt if transition is undefined
         return not self.halt
 
     def simulate(self, max_steps:int, verbose:bool=False):
-        while not self.halt and self.steps < max_steps:
+        while not self.halt and self.step_count < max_steps:
             self.step()
             if verbose:
                 print(self)

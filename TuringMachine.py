@@ -1,7 +1,8 @@
 import re
 import pandas as pd
+from ComputingModel import ComputingModel
 
-class TuringMachine:
+class TuringMachine(ComputingModel):
     def __init__(self, machine:str):
         # Tape
         self.tape:list[int] = []
@@ -67,6 +68,17 @@ class TuringMachine:
             self.step()
             if verbose:
                 print(self)
+
+    def log_state(self):
+        state_dict = {
+            'StepNumber'    : self.step_count,
+            'Tape'          : list(self.tape),
+            'Origin'        : self.origin,
+            'Head'          : self.head,
+            'Direction'     : self.direction,
+            'State'         : self.state
+        }
+        return state_dict
 
     def __str__(self):
         tape = ''.join([str(i) for i in self.tape])

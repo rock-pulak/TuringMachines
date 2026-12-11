@@ -1,27 +1,18 @@
 from TuringMachine import *
+
+# TODO: Refactor in order to work with different computing models
 class TuringMachineLogger:
     def __init__(self, machine:str):
         self.machine = TuringMachine(machine)
-        self.log =  {0: self._log_state()}
+        self.log =  {0: self.machine.log_state()}
         self.max_width = 0
         self.max_origin_offset = 0
         # TODO: reconsider what I need max_width for
 
-    def _log_state(self):
-        state_dict = {
-            'StepNumber'    : self.machine.step_count,
-            'Tape'          : list(self.machine.tape),
-            'Origin'        : self.machine.origin,
-            'Head'          : self.machine.head,
-            'Direction'     : self.machine.direction,
-            'State'         : self.machine.state
-        }
-        return state_dict
-
     # Simulation
     def step(self, log_state:bool=True):
         self.machine.step()
-        next_state = self._log_state()
+        next_state = self.machine.log_state()
         self.max_width = max(self.max_width, len(next_state['Tape']))
         self.max_origin_offset = max(self.max_origin_offset, next_state['Origin'])
         if log_state:

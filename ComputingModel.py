@@ -2,7 +2,7 @@ from abc import ABC, abstractmethod
 
 class ComputingModel(ABC):
     @abstractmethod
-    def __init__(self):
+    def __init__(self, machine:str):
         pass
     @abstractmethod
     def step(self):

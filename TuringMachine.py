@@ -33,14 +33,13 @@ class TuringMachine(ComputingModel):
         self.halt = False
 
     def __str__(self):
-        tape = ''.join([str(i) for i in self.tape])
-        dir_offset = (1-self.direction)//2
+        # get representation of the seen symbol
+        symbol = '' if not 0 <= self.head < len(self.tape) else self.tape[self.head]
+        head_repr = [f'{symbol}<{self.state}', '', f'{self.state}>{symbol}'][self.direction + 1]
 
-        pre_tape_repr = ('' if self.head+dir_offset<0 else tape[:self.head+dir_offset])
-        head_repr = ('<' + self.state) if self.direction == -1 else (self.state + '>')
-        post_tape_repr =  (tape if self.head+dir_offset<0 else tape[self.head+dir_offset:])
-
-        return '$' + pre_tape_repr + head_repr + post_tape_repr + '$'
+        pre_tape = '$' + ('' if self.head == -1 else ''.join(str(x) for x in self.tape[:self.head]))
+        post_tape = ''.join(str(x) for x in self.tape[self.head + 1:]) + '$'
+        return pre_tape + head_repr + post_tape
 
     def step(self):
         # Find transition rule
@@ -113,10 +112,13 @@ if __name__ == '__main__':
     import time
 
     # Choose a turing machine to analyze
-    machine_list = open('BB6_holdouts_608.txt').read().splitlines()
-    test_machine = TuringMachine(machine_list[0].split(' ')[-1])#machine_list[0].split(' ')[1])
+    machine_list = open('BB6_holdouts_515.txt').read().splitlines()
+    test_machine = TuringMachine(machine_list[0])
+
     # Print the standard format definition and transition table
     print(test_machine.standard_form)
     print(test_machine.transition_table)
+
+    # Simulate and console-log the machine
     print(test_machine)
     test_machine.simulate(max_steps=1000, verbose=True)
